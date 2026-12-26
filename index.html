@@ -1,13 +1,22 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>紅色月亮｜SC01 客廳原型 v2.4</title><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>紅色月亮｜SC01 客廳原型 v3.0</title><style>
 *{box-sizing:border-box}html,body{width:100%;height:100%;overscroll-behavior:none;touch-action:none}body{margin:0;background:#101113;color:#eee;font-family:system-ui,'Noto Sans TC',sans-serif;overflow:hidden}canvas{display:block;touch-action:none;user-select:none;-webkit-user-select:none}#hud{position:absolute;top:16px;left:18px;pointer-events:none;text-shadow:0 2px 6px #000}#hud b{font-size:18px}#hud small{display:block;color:#bbb;margin-top:6px}#cross{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff8;font-size:22px;pointer-events:none}#tip{pointer-events:none;position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:#000a;padding:10px 16px;border-radius:10px;text-align:center;max-width:94vw}#panel{position:absolute;right:18px;top:18px;width:min(360px,calc(100vw - 36px));max-height:82vh;overflow:auto;background:#14171beF;border:1px solid #6e7378;border-radius:12px;padding:20px;display:none;box-shadow:0 14px 35px #000a}#panel h2{margin:0 0 12px;font-size:19px}#panel p{line-height:1.8;white-space:pre-wrap;color:#ddd}button{background:#444c54;color:#fff;border:1px solid #72777d;border-radius:7px;padding:8px 13px;cursor:pointer}button:hover{background:#626e77}#controls{position:absolute;bottom:72px;left:18px;display:flex;gap:8px;flex-wrap:wrap}#controls button{background:#1a1c20bb}#status{position:absolute;top:17px;right:18px;background:#121416b8;padding:8px 12px;border-radius:7px;font-size:12px;color:#bbb}#start{position:absolute;inset:0;background:#070809ed;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:10}#start .intro{max-width:540px}#start h1{font-size:28px;letter-spacing:.15em}#start p{color:#aaa;line-height:1.9}#start button{font-size:16px;padding:12px 26px}#notice{position:absolute;left:50%;top:17%;transform:translateX(-50%);padding:12px 20px;background:#202b34ed;border:1px solid #789;display:none;border-radius:8px;max-width:85vw;text-align:center;cursor:pointer}#mapOverlay{display:none;position:absolute;inset:0;background:#10151bf0;z-index:8;align-items:center;justify-content:center;padding:12px}#mapOverlay.visible{display:flex}#mapOverlay .sheet{width:min(96vw,660px);max-height:95vh;overflow:auto;background:#eee9df;color:#263442;border-radius:12px;padding:12px;text-align:center}#mapOverlay svg{display:block;width:100%;max-height:70vh}#mapOverlay button{margin-top:8px}#mobile{display:none;pointer-events:none}@media(pointer:coarse){#mobile{display:block;position:absolute;bottom:130px;left:12px;color:#ddd;background:#101216b9;padding:8px;border-radius:7px;font-size:12px}}
-</style></head><body><div id="start"><div class="intro"><h1>紅色月亮</h1><p>SC01｜陳以安的家<br>午夜。你在工作桌前睡著了。手機震動，把你驚醒。<br>主管的來電剛好掛斷。</p><button id="begin">開始調查</button><p style="font-size:12px">電腦：拖曳滑鼠轉頭，點擊物件調查。手機：拖曳畫面轉頭。</p></div></div><div id="hud"><b>SC01｜深夜的客廳</b><small>固定座位 · 自由轉頭 · 調查物件</small></div><div id="fps" style="position:absolute;right:18px;top:52px;font:12px monospace;color:#b5f4b5;pointer-events:none">-- FPS</div><div id="status">v2.4｜6 × 5 m｜地板 Y = 0</div><div id="cross">＋</div><div id="tip">拖曳轉頭｜按「看向陽台」可直接定位</div><div id="controls"><button id="reset">回到電腦視角</button><button id="balconyView">看向陽台</button><button id="messages">查看主管 LINE</button><button id="help">操作說明</button><button id="mapToggle">俯視平面圖</button></div><div id="mobile">觸控拖曳可轉頭</div><div id="notice"></div><div id="mapOverlay"><div class="sheet"><strong>SC01｜空間配置 v2.4（俯視）</strong><svg viewBox="0 0 650 640" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="420" width="40" height="125" fill="#b4cbd1" stroke="#617787" stroke-width="4"/><text x="29" y="412" font-size="13" fill="#263442" text-anchor="middle">陽台</text><rect x="50" y="120" width="540" height="450" fill="#e8e5dc" stroke="#303e4e" stroke-width="12"/><rect x="390" y="10" width="200" height="110" fill="#cbd0d3" stroke="#303e4e" stroke-width="5"/><path d="M455 120 L535 120" stroke="#e8e5dc" stroke-width="14"/><path d="M455 120 L515 55" stroke="#9d6e4e" stroke-width="5"/><path d="M470 570 L545 570" stroke="#e8e5dc" stroke-width="14"/><path d="M470 570 L470 495" stroke="#9d6e4e" stroke-width="5"/><rect x="95" y="490" width="150" height="55" fill="#ac8b69"/><rect x="135" y="415" width="70" height="50" fill="#8c9aa5"/><circle cx="170" cy="440" r="9" fill="#d75d45"/><rect x="80" y="190" width="80" height="160" fill="#829d94"/><rect x="85" y="135" width="130" height="28" fill="#ac8b69"/><rect x="270" y="240" width="90" height="65" fill="#c9ad8c"/><rect x="505" y="210" width="48" height="120" fill="#8193ab"/><path d="M170 440 L490 120" stroke="#c76d57" stroke-width="3" stroke-dasharray="9 7"/><g fill="#263442" font-size="18" text-anchor="middle"><text x="170" y="522">工作桌</text><text x="170" y="410">玩家</text><text x="120" y="280">沙發</text><text x="150" y="155">矮櫃</text><text x="315" y="277">茶几</text><text x="530" y="274">電視</text><text x="490" y="65">小雨臥室</text><text x="512" y="605">玄關</text></g><text x="330" y="625" fill="#263442" font-size="16" text-anchor="middle">客廳 6.0 × 5.0 m｜西側增設陽台 1.25 × 1.5 m</text></svg><button id="mapClose">返回玩家視角</button></div></div><section id="panel"><h2 id="panelTitle"></h2><p id="panelText"></p><button id="close">關閉</button></section>
+</style></head><body><div id="start"><div class="intro"><h1>紅色月亮</h1><p>SC01｜陳以安的家<br>午夜。你在工作桌前睡著了。手機震動，把你驚醒。<br>主管的來電剛好掛斷。</p><button id="begin">開始調查</button><p style="font-size:12px">電腦：拖曳滑鼠轉頭，點擊物件調查。手機：拖曳畫面轉頭。</p></div></div><div id="hud"><b>SC01｜深夜的客廳</b><small>固定座位 · 自由轉頭 · 調查物件</small></div><div id="fps" style="position:absolute;right:18px;top:52px;font:12px monospace;color:#b5f4b5;pointer-events:none">-- FPS</div><div id="status">v3.0｜6 × 5 m｜地板 Y = 0</div><div id="cross">＋</div><div id="tip">拖曳轉頭｜按「看向陽台」可直接定位</div><div id="controls"><button id="reset">回到電腦視角</button><button id="balconyView">看向陽台</button><button id="messages">查看主管 LINE</button><button id="help">操作說明</button><button id="mapToggle">俯視平面圖</button></div><div id="mobile">觸控拖曳可轉頭</div><div id="notice"></div><div id="mapOverlay"><div class="sheet"><strong>SC01｜空間配置 v3.0（俯視）</strong><svg viewBox="0 0 650 640" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="420" width="40" height="125" fill="#b4cbd1" stroke="#617787" stroke-width="4"/><text x="29" y="412" font-size="13" fill="#263442" text-anchor="middle">陽台</text><rect x="50" y="120" width="540" height="450" fill="#e8e5dc" stroke="#303e4e" stroke-width="12"/><rect x="390" y="10" width="200" height="110" fill="#cbd0d3" stroke="#303e4e" stroke-width="5"/><path d="M455 120 L535 120" stroke="#e8e5dc" stroke-width="14"/><path d="M455 120 L515 55" stroke="#9d6e4e" stroke-width="5"/><path d="M470 570 L545 570" stroke="#e8e5dc" stroke-width="14"/><path d="M470 570 L470 495" stroke="#9d6e4e" stroke-width="5"/><rect x="95" y="490" width="150" height="55" fill="#ac8b69"/><rect x="135" y="415" width="70" height="50" fill="#8c9aa5"/><circle cx="170" cy="440" r="9" fill="#d75d45"/><rect x="80" y="190" width="80" height="160" fill="#829d94"/><rect x="85" y="135" width="130" height="28" fill="#ac8b69"/><rect x="270" y="240" width="90" height="65" fill="#c9ad8c"/><rect x="505" y="210" width="48" height="120" fill="#8193ab"/><path d="M170 440 L490 120" stroke="#c76d57" stroke-width="3" stroke-dasharray="9 7"/><g fill="#263442" font-size="18" text-anchor="middle"><text x="170" y="522">工作桌</text><text x="170" y="410">玩家</text><text x="120" y="280">沙發</text><text x="150" y="155">矮櫃</text><text x="315" y="277">茶几</text><text x="530" y="274">電視</text><text x="490" y="65">小雨臥室</text><text x="512" y="605">玄關</text></g><text x="330" y="625" fill="#263442" font-size="16" text-anchor="middle">客廳 6.0 × 5.0 m｜西側增設陽台 1.25 × 1.5 m</text></svg><button id="mapClose">返回玩家視角</button></div></div><section id="panel"><h2 id="panelTitle"></h2><p id="panelText"></p><button id="close">關閉</button></section>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x171c24);scene.fog=new THREE.Fog(0x171c24,12,26);
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.035,60);const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.1));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.5;document.body.prepend(renderer.domElement);
 const mat=(c,r=1)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:0});const wall=mat('#a8a093'),floorMat=mat('#898275'),wood=mat('#67503f'),wood2=mat('#96785d'),fabric=mat('#65716a'),black=mat('#29313a'),paper=mat('#e0d6c3'),screenMat=new THREE.MeshBasicMaterial({color:0x4b9ec4}),warm=mat('#d4b48a');
 const clickable=[];function box(n,x,y,z,w,h,d,m,action){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.name=n;o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);if(action){o.userData.action=action;clickable.push(o)}return o}
-// SC01 v2.4: architectural blockout, living room 6m x 5m, floor finished level Y=0.
+// Single source of truth for the SC01 floor-plan anchor points (metres).
+// X grows east, Z grows north, Three.js Y is height.
+const PLAN=Object.freeze({
+ room:{width:6,depth:5},
+ desk:{x:1.65,z:.57},player:{x:1.65,z:1.42,eye:1.20},
+ sofa:{x:.72,z:3.30},coffee:{x:2.9,z:3.25},
+ tv:{x:5.39,z:3.30},entrance:{x:4.9,z:0},
+ bedroom:{x:4.9,z:5.07},balcony:{x:-.72,z:1.15,width:1.3,depth:1.5}
+});
+// SC01 v3.0: architectural blockout, living room 6m x 5m, floor finished level Y=0.
 // Plan coordinates: south z=0 (entrance southeast), north z=5 (bedroom northeast).
 box('Floor',3,-.075,2.5,6,.15,5,floorMat);
 box('South wall left',2.15,1.4,-.075,4.3,2.8,.15,wall);
@@ -18,7 +27,7 @@ box('West wall rear',-.075,1.4,3.45,.15,2.8,3.1,wall);
 box('Balcony door header',-.075,2.48,1.15,.15,.64,1.5,wall);
 // Exterior service balcony: 1.25m deep, 1.5m wide, finished floor Y=0.
 const tile=mat('#858b8b'),aluminum=mat('#677783'),rail=mat('#454b52');
-box('陽台地面',-.72,-.075,1.15,1.3,.15,1.5,tile);
+box('陽台地面',PLAN.balcony.x,-.075,PLAN.balcony.z,1.3,.15,1.5,tile);
 box('陽台左側牆',-.72,1.15,.37,1.3,2.3,.12,wall);
 box('陽台右側牆',-.72,1.15,1.93,1.3,2.3,.12,wall);
 box('陽台外緣矮牆',-1.36,.48,1.15,.12,.96,1.5,wall);
@@ -62,7 +71,7 @@ const bedroomPanel=new THREE.Mesh(new THREE.BoxGeometry(.8,2.1,.045),wood2);
 bedroomPanel.position.set(.4,1.05,0);bedroomHinge.rotation.y=-Math.PI/4;bedroomHinge.add(bedroomPanel);
 box('Bedroom shadow partition',5.5,1.0,6.5,.8,2,.08,black);
 // Desk against south wall, reporter faces south. Seated viewpoint is behind desk.
-box('工作桌',1.65,.725,.57,1.55,.05,.7,wood2);
+box('工作桌',PLAN.desk.x,.725,PLAN.desk.z,1.55,.05,.7,wood2);
 for(const x of [.92,2.38])for(const z of [.25,.88])box('Desk leg',x,.35,z,.055,.7,.055,wood);
 box('電腦螢幕',1.65,1.13,.32,.62,.39,.06,black,'computer');
 box('螢幕畫面',1.65,1.13,.358,.55,.31,.006,new THREE.MeshBasicMaterial({color:0x77b5d0}),'computer');
@@ -77,18 +86,18 @@ box('咖啡杯',2.25,.82,.40,.10,.13,.10,paper);
 // Camera stays fixed at the seated eye point; no chair meshes in first-person.
 
 // Living area: sofa west, coffee table middle, TV on east wall.
-box('沙發坐墊',.72,.43,3.30,.75,.28,1.75,fabric);
+box('沙發坐墊',PLAN.sofa.x,.43,PLAN.sofa.z,.75,.28,1.75,fabric);
 box('沙發靠背',.24,.85,3.30,.20,.95,1.85,fabric);
 box('沙發北扶手',.75,.65,4.18,.90,.40,.13,fabric);
 box('沙發南扶手',.75,.65,2.42,.90,.40,.13,fabric);
 box('矮櫃',1.45,.55,4.72,1.35,1.10,.35,wood);
-box('茶几',2.9,.39,3.25,.95,.07,.68,wood2);
+box('茶几',PLAN.coffee.x,.39,PLAN.coffee.z,.95,.07,.68,wood2);
 for(const x of [2.5,3.3])for(const z of [2.97,3.53])box('Coffee table leg',x,.20,z,.05,.38,.05,wood);
 box('電視櫃',5.64,.37,3.3,.42,.74,1.45,wood);
-box('電視',5.39,1.12,3.3,.065,.78,1.1,black);
+box('電視',PLAN.tv.x,1.12,PLAN.tv.z,.065,.78,1.1,black);
 // Colored wayfinding cue: small threshold, not an interactive prop.
 box('Entrance threshold',4.9,.012,.07,.8,.024,.14,wood2);
-// SC01 v2.4: motivated night lighting with one affordable shadow caster.
+// SC01 v3.0: motivated night lighting with one affordable shadow caster.
 const amb=new THREE.AmbientLight(0xb9c8db,.42);scene.add(amb);
 const fill=new THREE.HemisphereLight(0xb8cce4,0x544638,.72);scene.add(fill);
 function light(x,y,z,color,power,dist,shadow=false){
@@ -113,7 +122,7 @@ box('檯燈燈罩',1.02,1.43,.46,.26,.17,.24,warm);
 // TV panel stays off, with a subtle readable silhouette.
 box('電視反光',5.35,1.12,3.3,.012,.65,.91,new THREE.MeshBasicMaterial({color:0x293b50}));
 // Seated fixed camera, no translation allowed.
-camera.position.set(1.65,1.20,1.42);let yaw=0,pitch=-.06,targetYaw=0,targetPitch=-.06;function orient(){camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch}orient();
+camera.position.set(PLAN.player.x,PLAN.player.eye,PLAN.player.z);let yaw=0,pitch=-.06,targetYaw=0,targetPitch=-.06;function orient(){camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch}orient();
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
 const canvas=renderer.domElement;
 canvas.style.touchAction='none';
@@ -184,7 +193,45 @@ const boss=['陳大記者，您的曠世巨作還沒完成啊？','別人寫新�
 function show(t,txt){title.textContent=t;body.textContent=txt;panel.style.display='block'}function notify(t,fn){notice.textContent=t;notice.style.display='block';notice.onclick=()=>{notice.style.display='none';fn()}}function showBoss(){show('報社主管｜LINE',boss.slice(0,stage+1).map((s,i)=>`訊息 ${i+1}：${s}`).join('\n\n'))}
 function progress(){if(stage===0&&seen.size>=2){stage=1;notify('電腦傳來 LINE 新訊息',showBoss)}else if(stage===1&&seen.size>=4){stage=2;notify('主管又傳來一則 LINE',showBoss)}else if(stage===2&&seen.has('computer')&&!news){news=true;notify('突發新聞｜醫院雙屍命案',()=>show('突發新聞','臥床多年男子涉醫院雙屍命案，妻子林雅婷與醫師周明哲死亡。警方正調查林志遠與案件的關聯。\n\n陳以安決定先蒐集資料，待媒體熱度下降，再前往林志遠的住處。'))}}
 function inspect(id){if(id==='photo'){show('父女合照','公園裡，健康時的小雨笑得很開心。\n\n「小雨……」')}if(id==='medical')show('醫療文件','桌上堆著醫院收據、檢查通知與復健評估。日期跨越了很長一段時間。');if(id==='phone')show('手機｜舊訊息','小雨：爸爸，下次放假還要帶我去公園喔！\n\n小雨：這次我要跑得比你快！\n\n小雨：說好了，不可以反悔！');if(id==='computer')show('工作中的新聞稿','老舊社區都更協商陷僵局，居民盼市府提出具體方案。\n\n稿件只完成一半。');seen.add(id);progress()}
-document.querySelector('#close').onclick=()=>panel.style.display='none';document.querySelector('#reset').onclick=()=>{yaw=targetYaw=0;pitch=targetPitch=-.06;orient()};document.querySelector('#messages').onclick=showBoss;document.querySelector('#help').onclick=()=>show('操作說明','滑鼠或手指拖曳：自由轉頭。\n點擊可調查：電腦、手機、父女合照、醫療文件、小雨房門僅供觀察，不可點擊。\n玩家不能走動，鏡頭固定在座椅高度 1.20 公尺。\n先調查不同物件，主管訊息會分階段出現。');document.querySelector('#balconyView').onclick=()=>{targetYaw=Math.PI/2;targetPitch=-.10;document.querySelector('#panel').style.display='none'};document.querySelector('#mapToggle').onclick=()=>document.querySelector('#mapOverlay').classList.add('visible');document.querySelector('#mapClose').onclick=()=>document.querySelector('#mapOverlay').classList.remove('visible');document.querySelector('#begin').onclick=()=>{document.querySelector('#start').style.display='none';notify('未接來電：主管｜電腦 LINE 收到訊息',showBoss)};
+document.querySelector('#close').onclick=()=>panel.style.display='none';document.querySelector('#reset').onclick=()=>{yaw=targetYaw=0;pitch=targetPitch=-.06;orient()};document.querySelector('#messages').onclick=showBoss;document.querySelector('#help').onclick=()=>show('操作說明','滑鼠或手指拖曳：自由轉頭。\n點擊可調查：電腦、手機、父女合照、醫療文件、小雨房門僅供觀察，不可點擊。\n玩家不能走動，鏡頭固定在座椅高度 1.20 公尺。\n先調查不同物件，主管訊息會分階段出現。');document.querySelector('#balconyView').onclick=()=>{const dx=PLAN.balcony.x-camera.position.x,dz=PLAN.balcony.z-camera.position.z;targetYaw=Math.atan2(-dx,-dz);targetPitch=-.10;document.querySelector('#panel').style.display='none'};// Generate the floor-plan furniture and balcony markers from the SAME anchor data as the 3D scene.
+const planSvg=document.querySelector('#mapOverlay svg');
+const svgNS='http://www.w3.org/2000/svg';
+const toSvg=(x,z)=>({x:50+x*90,y:570-z*90});
+function svgElement(tag,attrs,label){
+ const el=document.createElementNS(svgNS,tag);
+ for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));
+ if(label)el.textContent=label;
+ planSvg.appendChild(el);return el;
+}
+// Remove outdated hand-drawn map symbols; preserve only the SVG viewport.
+while(planSvg.firstChild)planSvg.removeChild(planSvg.firstChild);
+svgElement('rect',{x:50,y:120,width:540,height:450,fill:'#e8e5dc',stroke:'#303e4e','stroke-width':9});
+const balconyP=toSvg(PLAN.balcony.x,PLAN.balcony.z);
+svgElement('rect',{x:balconyP.x-PLAN.balcony.width*45,y:balconyP.y-PLAN.balcony.depth*45,width:PLAN.balcony.width*90,height:PLAN.balcony.depth*90,fill:'#c3d4d9',stroke:'#647986','stroke-width':3});
+svgElement('rect',{x:390,y:10,width:200,height:110,fill:'#cbd0d3',stroke:'#303e4e','stroke-width':4});
+svgElement('line',{x1:455,y1:120,x2:535,y2:120,stroke:'#e8e5dc','stroke-width':13});
+svgElement('line',{x1:50,y1:balconyP.y-67.5,x2:50,y2:balconyP.y+67.5,stroke:'#c3d4d9','stroke-width':12});
+svgElement('line',{x1:455,y1:570,x2:535,y2:570,stroke:'#e8e5dc','stroke-width':13});
+const symbols=[
+ ['工作桌',PLAN.desk,1.55,.70,'#ac8b69'],
+ ['沙發',PLAN.sofa,.9,1.85,'#829d94'],
+ ['茶几',PLAN.coffee,.95,.68,'#c9ad8c'],
+ ['電視',PLAN.tv,.42,1.1,'#8193ab']
+];
+for(const [label,p,w,d,color] of symbols){
+ const q=toSvg(p.x,p.z);
+ svgElement('rect',{x:q.x-w*45,y:q.y-d*45,width:w*90,height:d*90,fill:color,stroke:'#405060','stroke-width':2});
+ svgElement('text',{x:q.x,y:q.y+5,'font-size':15,'text-anchor':'middle',fill:'#182b39'},label);
+}
+const playerP=toSvg(PLAN.player.x,PLAN.player.z),doorP=toSvg(PLAN.bedroom.x,PLAN.bedroom.z);
+svgElement('line',{x1:playerP.x,y1:playerP.y,x2:doorP.x,y2:doorP.y,stroke:'#d47559','stroke-width':2,'stroke-dasharray':'7 6'});
+svgElement('circle',{cx:playerP.x,cy:playerP.y,r:10,fill:'#d75d45'});
+svgElement('text',{x:playerP.x,y:playerP.y-16,'font-size':14,'text-anchor':'middle',fill:'#243341'},'玩家');
+svgElement('text',{x:490,y:60,'font-size':19,'text-anchor':'middle',fill:'#243341'},'小雨臥室');
+svgElement('text',{x:505,y:607,'font-size':17,'text-anchor':'middle',fill:'#243341'},'玄關');
+svgElement('text',{x:Math.max(22,balconyP.x),y:balconyP.y-79,'font-size':14,'text-anchor':'middle',fill:'#243341'},'陽台');
+svgElement('text',{x:330,y:635,'font-size':14,'text-anchor':'middle',fill:'#243341'},'客廳 6 × 5 m｜與 3D 共用配置座標');
+document.querySelector('#mapToggle').onclick=()=>document.querySelector('#mapOverlay').classList.add('visible');document.querySelector('#mapClose').onclick=()=>document.querySelector('#mapOverlay').classList.remove('visible');document.querySelector('#begin').onclick=()=>{document.querySelector('#start').style.display='none';notify('未接來電：主管｜電腦 LINE 收到訊息',showBoss)};
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});const clock=new THREE.Clock();let fpsFrames=0,fpsSeconds=0;
 renderer.setAnimationLoop(()=>{
  const dt=Math.min(clock.getDelta(),.05);
