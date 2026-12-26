@@ -1,10 +1,10 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>紅色月亮｜SC01 客廳原型 v1.3</title><style>
-*{box-sizing:border-box}body{margin:0;background:#101113;color:#eee;font-family:system-ui,'Noto Sans TC',sans-serif;overflow:hidden}canvas{display:block;touch-action:none;user-select:none;-webkit-user-select:none}#hud{position:absolute;top:16px;left:18px;pointer-events:none;text-shadow:0 2px 6px #000}#hud b{font-size:18px}#hud small{display:block;color:#bbb;margin-top:6px}#cross{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff8;font-size:22px;pointer-events:none}#tip{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:#000a;padding:10px 16px;border-radius:10px;text-align:center;max-width:94vw}#panel{position:absolute;right:18px;top:18px;width:min(360px,calc(100vw - 36px));max-height:82vh;overflow:auto;background:#14171beF;border:1px solid #6e7378;border-radius:12px;padding:20px;display:none;box-shadow:0 14px 35px #000a}#panel h2{margin:0 0 12px;font-size:19px}#panel p{line-height:1.8;white-space:pre-wrap;color:#ddd}button{background:#444c54;color:#fff;border:1px solid #72777d;border-radius:7px;padding:8px 13px;cursor:pointer}button:hover{background:#626e77}#controls{position:absolute;bottom:72px;left:18px;display:flex;gap:8px;flex-wrap:wrap}#controls button{background:#1a1c20bb}#status{position:absolute;top:17px;right:18px;background:#121416b8;padding:8px 12px;border-radius:7px;font-size:12px;color:#bbb}#start{position:absolute;inset:0;background:#070809ed;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:10}#start .intro{max-width:540px}#start h1{font-size:28px;letter-spacing:.15em}#start p{color:#aaa;line-height:1.9}#start button{font-size:16px;padding:12px 26px}#notice{position:absolute;left:50%;top:17%;transform:translateX(-50%);padding:12px 20px;background:#202b34ed;border:1px solid #789;display:none;border-radius:8px;max-width:85vw;text-align:center;cursor:pointer}#mobile{display:none}@media(pointer:coarse){#mobile{display:block;position:absolute;bottom:130px;left:12px;color:#ddd;background:#101216b9;padding:8px;border-radius:7px;font-size:12px}}
-</style></head><body><div id="start"><div class="intro"><h1>紅色月亮</h1><p>SC01｜陳以安的家<br>午夜。你在工作桌前睡著了。手機震動，把你驚醒。<br>主管的來電剛好掛斷。</p><button id="begin">開始調查</button><p style="font-size:12px">電腦：拖曳滑鼠轉頭，點擊物件調查。手機：拖曳畫面轉頭。</p></div></div><div id="hud"><b>SC01｜深夜的客廳</b><small>固定座位 · 自由轉頭 · 調查物件</small></div><div id="status">v1.3｜6 × 5 m｜地板 Y = 0</div><div id="cross">＋</div><div id="tip">拖曳畫面轉頭，點擊物件調查</div><div id="controls"><button id="reset">回到電腦視角</button><button id="messages">查看主管 LINE</button><button id="help">操作說明</button></div><div id="mobile">觸控拖曳可轉頭</div><div id="notice"></div><section id="panel"><h2 id="panelTitle"></h2><p id="panelText"></p><button id="close">關閉</button></section>
+<!doctype html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>紅色月亮｜SC01 客廳原型 v1.4</title><style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;overscroll-behavior:none;touch-action:none}body{margin:0;background:#101113;color:#eee;font-family:system-ui,'Noto Sans TC',sans-serif;overflow:hidden}canvas{display:block;touch-action:none;user-select:none;-webkit-user-select:none}#hud{position:absolute;top:16px;left:18px;pointer-events:none;text-shadow:0 2px 6px #000}#hud b{font-size:18px}#hud small{display:block;color:#bbb;margin-top:6px}#cross{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff8;font-size:22px;pointer-events:none}#tip{pointer-events:none;position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:#000a;padding:10px 16px;border-radius:10px;text-align:center;max-width:94vw}#panel{position:absolute;right:18px;top:18px;width:min(360px,calc(100vw - 36px));max-height:82vh;overflow:auto;background:#14171beF;border:1px solid #6e7378;border-radius:12px;padding:20px;display:none;box-shadow:0 14px 35px #000a}#panel h2{margin:0 0 12px;font-size:19px}#panel p{line-height:1.8;white-space:pre-wrap;color:#ddd}button{background:#444c54;color:#fff;border:1px solid #72777d;border-radius:7px;padding:8px 13px;cursor:pointer}button:hover{background:#626e77}#controls{position:absolute;bottom:72px;left:18px;display:flex;gap:8px;flex-wrap:wrap}#controls button{background:#1a1c20bb}#status{position:absolute;top:17px;right:18px;background:#121416b8;padding:8px 12px;border-radius:7px;font-size:12px;color:#bbb}#start{position:absolute;inset:0;background:#070809ed;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:10}#start .intro{max-width:540px}#start h1{font-size:28px;letter-spacing:.15em}#start p{color:#aaa;line-height:1.9}#start button{font-size:16px;padding:12px 26px}#notice{position:absolute;left:50%;top:17%;transform:translateX(-50%);padding:12px 20px;background:#202b34ed;border:1px solid #789;display:none;border-radius:8px;max-width:85vw;text-align:center;cursor:pointer}#mobile{display:none;pointer-events:none}@media(pointer:coarse){#mobile{display:block;position:absolute;bottom:130px;left:12px;color:#ddd;background:#101216b9;padding:8px;border-radius:7px;font-size:12px}}
+</style></head><body><div id="start"><div class="intro"><h1>紅色月亮</h1><p>SC01｜陳以安的家<br>午夜。你在工作桌前睡著了。手機震動，把你驚醒。<br>主管的來電剛好掛斷。</p><button id="begin">開始調查</button><p style="font-size:12px">電腦：拖曳滑鼠轉頭，點擊物件調查。手機：拖曳畫面轉頭。</p></div></div><div id="hud"><b>SC01｜深夜的客廳</b><small>固定座位 · 自由轉頭 · 調查物件</small></div><div id="fps" style="position:absolute;right:18px;top:52px;font:12px monospace;color:#b5f4b5;pointer-events:none">-- FPS</div><div id="status">v1.4｜6 × 5 m｜地板 Y = 0</div><div id="cross">＋</div><div id="tip">拖曳畫面轉頭，點擊物件調查</div><div id="controls"><button id="reset">回到電腦視角</button><button id="messages">查看主管 LINE</button><button id="help">操作說明</button></div><div id="mobile">觸控拖曳可轉頭</div><div id="notice"></div><section id="panel"><h2 id="panelTitle"></h2><p id="panelText"></p><button id="close">關閉</button></section>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x44444c);scene.fog=new THREE.Fog(0x44444c,9,20);
-const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.035,60);const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.15));renderer.shadowMap.enabled=false;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=2.0;document.body.prepend(renderer.domElement);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.035,60);const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1));renderer.shadowMap.enabled=false;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=2.0;document.body.prepend(renderer.domElement);
 const mat=(c,r=1)=>new THREE.MeshLambertMaterial({color:c});const wall=mat('#a19a88'),floorMat=mat('#777369'),wood=mat('#544134'),wood2=mat('#80634b'),fabric=mat('#515a56'),black=mat('#151b20'),paper=mat('#d1c7b2'),screenMat=new THREE.MeshBasicMaterial({color:0x4b9ec4}),warm=mat('#c6a57c');
 const clickable=[];function box(n,x,y,z,w,h,d,m,action){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.name=n;o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);if(action){o.userData.action=action;clickable.push(o)}return o}
 // Three.js Y is vertical; finished floor top Y=0 (Blender Z=0).
@@ -20,15 +20,89 @@ box('沙發',1.42,.43,4.0,1.85,.85,.8,fabric);box('沙發椅背',1.42,.88,4.4,1.
 const amb=new THREE.AmbientLight(0xffffff,2.0);scene.add(amb);const fill=new THREE.HemisphereLight(0xffffff,0x999999,2.5);scene.add(fill);function light(x,y,z,color,power,dist){const l=new THREE.PointLight(color,power,dist);l.position.set(x,y,z);l.castShadow=false;scene.add(l)}light(1.03,1.45,.55,0xffbc79,14,5);light(1.65,1.25,.65,0x78adff,5,3);light(5.1,1.8,6.1,0x5a6884,.3,3);
 // Seated fixed camera, no translation allowed.
 camera.position.set(1.65,1.20,1.65);let yaw=0,pitch=-.06,targetYaw=0,targetPitch=-.06;function orient(){camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch}orient();
-const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let down=false,moved=false,lastX=0,lastY=0,downX=0,downY=0;const canvas=renderer.domElement;
-canvas.addEventListener('pointerdown',e=>{e.preventDefault();down=true;moved=false;lastX=downX=e.clientX;lastY=downY=e.clientY;canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{if(!down)return;e.preventDefault();const dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(e.clientX-downX)+Math.abs(e.clientY-downY)>7)moved=true;targetYaw-=dx*.0034;targetPitch-=dy*.0034;targetPitch=Math.max(-1.25,Math.min(1.25,targetPitch));lastX=e.clientX;lastY=e.clientY});
-canvas.addEventListener('pointerup',e=>{e.preventDefault();down=false;if(moved)return;mouse.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(mouse,camera);const hits=ray.intersectObjects(clickable);if(hits.length)inspect(hits[0].object.userData.action)});
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
+const canvas=renderer.domElement;
+canvas.style.touchAction='none';
+let yawTarget=0,pitchTarget=-.06;
+let activeTouchId=null,lastTouchX=0,lastTouchY=0,startTouchX=0,startTouchY=0,dragDistance=0;
+const TOUCH_SENS=0.006, MOUSE_SENS=0.0045;
+function updateLook(dx,dy,sens){
+  targetYaw-=dx*sens;
+  targetPitch=Math.max(-1.35,Math.min(1.35,targetPitch-dy*sens));
+}
+function pickAt(x,y){
+  const rect=canvas.getBoundingClientRect();
+  mouse.set((x-rect.left)/rect.width*2-1,-(y-rect.top)/rect.height*2+1);
+  ray.setFromCamera(mouse,camera);
+  const hits=ray.intersectObjects(clickable);
+  if(hits.length)inspect(hits[0].object.userData.action);
+}
+// Use Touch Events on mobile; prevent browser pan/zoom before it can cancel a drag.
+canvas.addEventListener('touchstart',e=>{
+  if(activeTouchId!==null)return;
+  const t=e.changedTouches[0];if(!t)return;
+  activeTouchId=t.identifier;
+  lastTouchX=startTouchX=t.clientX;
+  lastTouchY=startTouchY=t.clientY;
+  dragDistance=0;
+  e.preventDefault();
+},{passive:false});
+canvas.addEventListener('touchmove',e=>{
+  if(activeTouchId===null)return;
+  let t=null;for(const x of e.changedTouches){if(x.identifier===activeTouchId){t=x;break}}
+  if(!t)return;
+  e.preventDefault();
+  const dx=t.clientX-lastTouchX,dy=t.clientY-lastTouchY;
+  dragDistance+=Math.abs(dx)+Math.abs(dy);
+  updateLook(dx,dy,TOUCH_SENS);
+  lastTouchX=t.clientX;lastTouchY=t.clientY;
+},{passive:false});
+function endTouch(e,cancelled){
+  if(activeTouchId===null)return;
+  let t=null;for(const x of e.changedTouches){if(x.identifier===activeTouchId){t=x;break}}
+  if(!t)return;
+  e.preventDefault();
+  if(!cancelled&&dragDistance<12&&Math.hypot(t.clientX-startTouchX,t.clientY-startTouchY)<12)pickAt(t.clientX,t.clientY);
+  activeTouchId=null;
+}
+canvas.addEventListener('touchend',e=>endTouch(e,false),{passive:false});
+canvas.addEventListener('touchcancel',e=>endTouch(e,true),{passive:false});
+// Mouse remains supported for desktop; suppress synthetic mouse events on touch devices.
+let mouseDown=false,mouseDragged=false,mouseX=0,mouseY=0;
+canvas.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='mouse')return;
+  mouseDown=true;mouseDragged=false;mouseX=e.clientX;mouseY=e.clientY;
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove',e=>{
+  if(!mouseDown||e.pointerType!=='mouse')return;
+  const dx=e.clientX-mouseX,dy=e.clientY-mouseY;
+  if(Math.abs(dx)+Math.abs(dy)>2)mouseDragged=true;
+  updateLook(dx,dy,MOUSE_SENS);mouseX=e.clientX;mouseY=e.clientY;
+});
+canvas.addEventListener('pointerup',e=>{
+  if(e.pointerType!=='mouse')return;
+  mouseDown=false;if(!mouseDragged)pickAt(e.clientX,e.clientY);
+});
+canvas.addEventListener('pointercancel',()=>{mouseDown=false});
 const panel=document.querySelector('#panel'),title=document.querySelector('#panelTitle'),body=document.querySelector('#panelText'),notice=document.querySelector('#notice');let seen=new Set(),stage=0,news=false;
 const boss=['陳大記者，您的曠世巨作還沒完成啊？','別人寫新聞，你寫文學。這麼有才華，要不要我幫你報名諾貝爾文學獎？','明早九點，稿子沒出現在我桌上，你就可以專心追求你的文學夢了。'];
 function show(t,txt){title.textContent=t;body.textContent=txt;panel.style.display='block'}function notify(t,fn){notice.textContent=t;notice.style.display='block';notice.onclick=()=>{notice.style.display='none';fn()}}function showBoss(){show('報社主管｜LINE',boss.slice(0,stage+1).map((s,i)=>`訊息 ${i+1}：${s}`).join('\n\n'))}
 function progress(){if(stage===0&&seen.size>=2){stage=1;notify('電腦傳來 LINE 新訊息',showBoss)}else if(stage===1&&seen.size>=4){stage=2;notify('主管又傳來一則 LINE',showBoss)}else if(stage===2&&seen.has('computer')&&!news){news=true;notify('突發新聞｜醫院雙屍命案',()=>show('突發新聞','臥床多年男子涉醫院雙屍命案，妻子林雅婷與醫師周明哲死亡。警方正調查林志遠與案件的關聯。\n\n陳以安決定先蒐集資料，待媒體熱度下降，再前往林志遠的住處。'))}}
 function inspect(id){if(id==='door'){show('小雨的房門','房門半掩。房裡很暗，從座位只能看到一小部分，無法看清小雨。\n\n你沒有起身。');return}if(id==='photo'){show('父女合照','公園裡，健康時的小雨笑得很開心。\n\n「小雨……」')}if(id==='medical')show('醫療文件','桌上堆著醫院收據、檢查通知與復健評估。日期跨越了很長一段時間。');if(id==='phone')show('手機｜舊訊息','小雨：爸爸，下次放假還要帶我去公園喔！\n\n小雨：這次我要跑得比你快！\n\n小雨：說好了，不可以反悔！');if(id==='computer')show('工作中的新聞稿','老舊社區都更協商陷僵局，居民盼市府提出具體方案。\n\n稿件只完成一半。');seen.add(id);progress()}
 document.querySelector('#close').onclick=()=>panel.style.display='none';document.querySelector('#reset').onclick=()=>{yaw=targetYaw=0;pitch=targetPitch=-.06;orient()};document.querySelector('#messages').onclick=showBoss;document.querySelector('#help').onclick=()=>show('操作說明','滑鼠或手指拖曳：自由轉頭。\n點擊可調查：電腦、手機、父女合照、醫療文件、小雨房門。\n玩家不能走動，鏡頭固定在座椅高度 1.20 公尺。\n先調查不同物件，主管訊息會分階段出現。');document.querySelector('#begin').onclick=()=>{document.querySelector('#start').style.display='none';notify('未接來電：主管｜電腦 LINE 收到訊息',showBoss)};
-window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});const clock=new THREE.Clock();renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);const smooth=1-Math.exp(-17*dt);yaw+=(targetYaw-yaw)*smooth;pitch+=(targetPitch-pitch)*smooth;orient();renderer.render(scene,camera)});
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});const clock=new THREE.Clock();let fpsFrames=0,fpsSeconds=0;
+renderer.setAnimationLoop(()=>{
+ const dt=Math.min(clock.getDelta(),.05);
+ const smooth=1-Math.exp(-25*dt);
+ yaw+=(targetYaw-yaw)*smooth;
+ pitch+=(targetPitch-pitch)*smooth;
+ orient();
+ renderer.render(scene,camera);
+ fpsFrames++;fpsSeconds+=dt;
+ if(fpsSeconds>=1){
+  document.querySelector('#fps').textContent=Math.round(fpsFrames/fpsSeconds)+' FPS';
+  fpsFrames=0;fpsSeconds=0;
+ }
+});
 </script></body></html>
