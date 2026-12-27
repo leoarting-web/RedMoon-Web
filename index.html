@@ -171,10 +171,10 @@ function photoPerson(x,y,scale,shirt,hair){pc.save();pc.translate(x,y);pc.scale(
 photoPerson(170,150,1.03,'#526a83','#302a2b');photoPerson(330,183,.72,'#e6a0a2','#43332b');
 pc.fillStyle='rgba(255,244,222,.12)';pc.fillRect(0,0,512,384);
 const photoTex=new THREE.CanvasTexture(photoCanvas);photoTex.colorSpace=THREE.SRGBColorSpace;
-const photoGroup=new THREE.Group();photoGroup.position.set(1.10,.77,.68);photoGroup.rotation.y=-.30;photoGroup.scale.setScalar(.62);scene.add(photoGroup);
+const photoGroup=new THREE.Group();photoGroup.position.set(1.10,.77,.32);photoGroup.rotation.y=-.30;photoGroup.scale.setScalar(.62);scene.add(photoGroup);
 function photoPart(name,w,h,d,x,y,z,material,action){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.name=name;o.position.set(x,y,z);photoGroup.add(o);if(action){o.userData.action=action;clickable.push(o)}return o}
 const frameDark=mat('#4c3328'),frameGold=mat('#b08b5b');
-photoPart('相框底座',.38,.035,.20,0,.018,.065,frameDark);
+photoPart('相框底座',.30,.018,.09,0,.012,.012,frameDark);
 // Removed front-visible center support: the frame is held by its base.
 photoPart('父女合照外框',.42,.34,.045,0,.23,0,frameDark,'photo');
 photoPart('相框內框',.36,.28,.049,0,.23,.026,frameGold,'photo');
@@ -185,7 +185,7 @@ box('醫療文件',1.1,.76,.75,.27,.012,.22,paper,'medical');
 box('咖啡杯',2.25,.82,.40,.10,.13,.10,paper);
 objectLabel('電腦',1.65,1.13,.365,.45,.14,'computer',true);
 objectLabel('手機',2.2,.806,.76,.22,.09,'phone');
-objectLabel('父女合照',1.10,1.045,.73,.24,.075,'photo',true);
+objectLabel('父女合照',1.10,1.045,.38,.24,.075,'photo',true);
 objectLabel('醫療文件',1.1,.774,.75,.31,.105,'medical');
 
 // v5.4: desk finish and small domestic details; keep investigation hotspots unobstructed.
@@ -292,7 +292,7 @@ function updateWalk(dt){
 const hotspotDefinitions=[
  {id:'computer',label:'電腦',x:1.65,y:1.23,z:.39},
  {id:'phone',label:'手機',x:2.2,y:.88,z:.76},
- {id:'photo',label:'父女合照',x:1.10,y:1.08,z:.73},
+ {id:'photo',label:'父女合照',x:1.10,y:1.08,z:.38},
  {id:'medical',label:'醫療文件',x:1.1,y:.85,z:.75}
 ];
 const hotspotContainer=document.getElementById('hotspotLabels');
