@@ -54,6 +54,17 @@ wall.color.set('#ffffff');wall.map=surfaceTexture('wall');wall.needsUpdate=true;
 floorMat.color.set('#ffffff');floorMat.map=surfaceTexture('floor');floorMat.needsUpdate=true;
 const skirting=mat('#6d6358'),ceilingMat=mat('#d2cbc0');
 const clickable=[];function box(n,x,y,z,w,h,d,m,action){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.name=n;o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);if(action){o.userData.action=action;clickable.push(o)}return o}
+// Readable prototype labels on interaction objects (temporary until final art assets).
+function objectLabel(text,x,y,z,width,height,action,vertical=false){
+ const surface=document.createElement('canvas');surface.width=512;surface.height=160;
+ const g=surface.getContext('2d');g.fillStyle='rgba(17,24,31,.91)';g.fillRect(0,0,512,160);
+ g.strokeStyle='#e8d8b3';g.lineWidth=8;g.strokeRect(7,7,498,146);
+ g.fillStyle='#ffffff';g.font='bold 70px "Noto Sans TC",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,256,83);
+ const texture=new THREE.CanvasTexture(surface);texture.colorSpace=THREE.SRGBColorSpace;
+ const mesh=new THREE.Mesh(new THREE.PlaneGeometry(width,height),new THREE.MeshBasicMaterial({map:texture,transparent:true,side:THREE.DoubleSide,depthWrite:false}));
+ mesh.position.set(x,y,z);if(!vertical)mesh.rotation.x=-Math.PI/2;
+ mesh.renderOrder=4;mesh.name=text+'（辨識標籤）';mesh.userData.action=action;scene.add(mesh);clickable.push(mesh);
+}
 // Single source of truth for the SC01 floor-plan anchor points (metres).
 // X grows east, Z grows north, Three.js Y is height.
 const PLAN=Object.freeze({
@@ -154,6 +165,11 @@ box('手機',2.2,.78,.76,.10,.035,.18,black,'phone');
 box('父女合照',1.06,.91,.42,.22,.19,.05,warm,'photo');
 box('醫療文件',1.1,.76,.75,.27,.012,.22,paper,'medical');
 box('咖啡杯',2.25,.82,.40,.10,.13,.10,paper);
+objectLabel('電腦',1.65,1.13,.365,.45,.14,'computer',true);
+objectLabel('手機',2.2,.806,.76,.22,.09,'phone');
+objectLabel('父女合照',1.06,1.015,.42,.31,.10,'photo');
+objectLabel('醫療文件',1.1,.774,.75,.31,.105,'medical');
+
 // v5.4: desk finish and small domestic details; keep investigation hotspots unobstructed.
 const deskEdge=mat('#5d4433'),deskHardware=mat('#8c9292',.42),drawerWood=mat('#7c6049');
 box('工作桌前緣封邊',PLAN.desk.x,.69,.832,PLAN.desk.width,.07,.025,deskEdge);
