@@ -573,7 +573,38 @@ canvasInspect.addEventListener('pointerup',e=>{
 canvasInspect.addEventListener('pointercancel',e=>inspectTouches.delete(e.pointerId));
 canvasInspect.addEventListener('wheel',e=>{if(planMode){e.preventDefault();inspectZoomBy(e.deltaY<0?1.12:.89)}},{passive:false});
 document.querySelector('#topView').onclick=()=>setPlanMode(true);document.querySelector('#exitTop').onclick=()=>setPlanMode(false);document.querySelector('#mapClose').onclick=()=>document.querySelector('#mapOverlay').classList.remove('visible');document.querySelector('#begin').onclick=()=>{document.querySelector('#start').style.display='none';notify('未接來電：主管｜電腦 LINE 收到訊息',showBoss)};
-window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();updatePlanCamera();renderer.setSize(innerWidth,innerHeight)});const clock=new THREE.Clock();let fpsFrames=0,fpsSeconds=0;
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();updatePlanCamera();renderer.setSize(innerWidth,innerHeight)});
+// SC01 authoritative geometry export. Open ?export=glb, then import downloaded GLB in Blender.
+// Three.js glTF exporter performs the Y-up to Blender Z-up conversion on Blender import.
+async function exportSC01GLB(){
+ const btn=document.querySelector('#sc01ExportGLB');
+ btn.disabled=true;btn.textContent='匯出中…';
+ try{
+  const {GLTFExporter}=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/exporters/GLTFExporter.js');
+  const exporter=new GLTFExporter();
+  camera.updateMatrixWorld(true);scene.updateMatrixWorld(true);
+  const snapshot=camera.clone();snapshot.name='SC01_Seated_Camera';
+  snapshot.position.copy(seatedPosition);
+  snapshot.quaternion.copy(camera.quaternion);
+  snapshot.updateMatrix();
+  scene.add(snapshot);
+  let data;
+  try{data=await exporter.parseAsync(scene,{binary:true,onlyVisible:true,maxTextureSize:2048});}
+  finally{scene.remove(snapshot);}
+  const blob=new Blob([data],{type:'model/gltf-binary'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');
+  a.href=url;a.download='SC01_ThreeJS_Source.glb';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  btn.textContent='重新匯出 SC01 GLB';
+ }catch(e){console.error('SC01 GLB export failed',e);alert('匯出失敗：'+e.message);btn.textContent='重試匯出 SC01 GLB';}
+ finally{btn.disabled=false;}
+}
+if(new URLSearchParams(location.search).has('export')){
+ const b=document.createElement('button');b.id='sc01ExportGLB';b.textContent='下載 SC01 原始場景 GLB';
+ Object.assign(b.style,{position:'fixed',top:'12px',left:'12px',zIndex:'99999',padding:'13px',background:'#263b52',color:'white',border:'2px solid white',borderRadius:'8px',fontSize:'15px',cursor:'pointer'});
+ b.onclick=exportSC01GLB;document.body.appendChild(b);
+}
+const clock=new THREE.Clock();let fpsFrames=0,fpsSeconds=0;
 renderer.setAnimationLoop(()=>{
  const dt=Math.min(clock.getDelta(),.05);
  const smooth=1-Math.exp(-25*dt);
