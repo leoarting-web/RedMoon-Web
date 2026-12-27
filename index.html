@@ -262,7 +262,7 @@ let yawTarget=0,pitchTarget=-.42;
 let activeTouchId=null,lastTouchX=0,lastTouchY=0,startTouchX=0,startTouchY=0,dragDistance=0;
 const TOUCH_SENS=0.006, MOUSE_SENS=0.0045;
 // Narrative point-to-point camera travel; free-walk remains an editor-only option.
-let travel=null,viewAnchorYaw=0,viewAnchorPitch=-.42;
+let travel=null,pendingInspection=null,viewAnchorYaw=0,viewAnchorPitch=-.42;
 const viewLimit={yaw:1.05,pitch:.60};
 const designDefaults={eye:PLAN.player.eye,yaw:60,pitch:34,duration:2.4};
 let designSettings={...designDefaults};
@@ -291,13 +291,13 @@ function clampNarrativeLook(){
  targetYaw=THREE.MathUtils.clamp(targetYaw,viewAnchorYaw-viewLimit.yaw,viewAnchorYaw+viewLimit.yaw);
  targetPitch=THREE.MathUtils.clamp(targetPitch,viewAnchorPitch-viewLimit.pitch,viewAnchorPitch+viewLimit.pitch);
 }
-function navigateTo(pos,lookX,lookZ,pitch=-.13){
+function navigateTo(pos,lookX,lookZ,pitch=-.13,onArrive=null){
  if(planMode)setPlanMode(false);
  if(walkMode)setWalkMode(false);
  camera.position.copy(seatedPosition);
  const dx=lookX-seatedPosition.x,dz=lookZ-seatedPosition.z;
  const nextYaw=Math.atan2(-dx,-dz);
- travel={elapsed:0,duration:designSettings.duration,startYaw:yaw,endYaw:nextYaw,startPitch:targetPitch,endPitch:pitch};
+ pendingInspection=onArrive;const angularDistance=Math.abs(Math.atan2(Math.sin(nextYaw-yaw),Math.cos(nextYaw-yaw)));const duration=onArrive?Math.max(.65,Math.min(designSettings.duration,designSettings.duration*angularDistance/1.05)):designSettings.duration;travel={elapsed:0,duration,startYaw:yaw,endYaw:nextYaw,startPitch:targetPitch,endPitch:pitch};
  document.querySelector('#panel').style.display='none';
  document.querySelector('#tip').textContent='主角坐在椅子上，正在轉頭…';
 }
@@ -311,7 +311,7 @@ function updateTravel(dt){
  pitch=THREE.MathUtils.lerp(travel.startPitch,travel.endPitch,s);
  targetYaw=yaw;targetPitch=pitch;
  if(t>=1){
-  viewAnchorYaw=yaw;viewAnchorPitch=pitch;travel=null;
+  viewAnchorYaw=yaw;viewAnchorPitch=pitch;travel=null;const arrived=pendingInspection;pendingInspection=null;if(arrived)arrived();
   document.querySelector('#tip').textContent='保持坐姿｜拖曳可有限度環顧｜點選目的地轉頭';
  }
 }
@@ -325,7 +325,7 @@ function pickAt(x,y){if(planMode)return;
   mouse.set((x-rect.left)/rect.width*2-1,-(y-rect.top)/rect.height*2+1);
   ray.setFromCamera(mouse,camera);
   const hits=ray.intersectObjects(clickable);
-  if(hits.length)inspect(hits[0].object.userData.action);
+  if(hits.length){const action=hits[0].object.userData.action;if(action==='computer'&&!walkMode){navigateTo(null,PLAN.desk.x,.32,-.10,()=>inspect('computer'));}else inspect(action);}
 }
 // Use Touch Events on mobile; prevent browser pan/zoom before it can cancel a drag.
 canvas.addEventListener('touchstart',e=>{
