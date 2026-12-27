@@ -161,7 +161,11 @@ box('電腦螢幕',1.65,1.13,.32,.62,.39,.06,black,'computer');
 box('螢幕畫面',1.65,1.13,.358,.55,.31,.006,new THREE.MeshBasicMaterial({color:0x77b5d0}),'computer');
 box('螢幕支架',1.65,.88,.44,.055,.22,.06,black);
 box('鍵盤',1.65,.76,.69,.48,.025,.16,black);
-box('手機',2.2,.78,.76,.10,.035,.18,black,'phone');
+// Phone: recognizable handset with screen and rim; all parts share the phone interaction.
+box('手機外框',2.2,.780,.76,.105,.018,.188,black,'phone');
+box('手機螢幕',2.2,.791,.76,.089,.004,.164,new THREE.MeshBasicMaterial({color:0x243b50}),'phone');
+box('手機頂部聽筒',2.2,.795,.691,.035,.002,.004,mat('#87949d'),'phone');
+box('手機通知亮點',2.2,.796,.734,.016,.002,.016,new THREE.MeshBasicMaterial({color:0x88c6df}),'phone');
 // Photo frame: upright, readable from the seated viewpoint; temporary illustrated photo.
 const photoCanvas=document.createElement('canvas');photoCanvas.width=512;photoCanvas.height=384;
 const pc=photoCanvas.getContext('2d');
@@ -299,7 +303,7 @@ const hotspotContainer=document.getElementById('hotspotLabels');
 const hotspotElements=hotspotDefinitions.map(h=>{
  const button=document.createElement('button');button.type='button';button.textContent=h.label;
  button.setAttribute('aria-label','調查'+h.label);
- button.onclick=()=>{if(travel||planMode)return;if(h.id==='computer'&&!walkMode)navigateTo(null,PLAN.desk.x,.32,-.10,()=>inspect('computer'));else inspect(h.id)};
+ button.onclick=()=>{if(travel||planMode)return;if((h.id==='computer'||h.id==='phone')&&!walkMode)navigateTo(null,h.id==='computer'?PLAN.desk.x:2.2,h.id==='computer'?.32:.76,h.id==='computer'?-.10:-.55,()=>inspect(h.id));else inspect(h.id)};
  hotspotContainer.appendChild(button);return button;
 });
 const hotspotVector=new THREE.Vector3(),hotspotDirection=new THREE.Vector3();
@@ -387,7 +391,7 @@ function pickAt(x,y){if(planMode)return;
   mouse.set((x-rect.left)/rect.width*2-1,-(y-rect.top)/rect.height*2+1);
   ray.setFromCamera(mouse,camera);
   const hits=ray.intersectObjects(clickable);
-  if(hits.length){const action=hits[0].object.userData.action;if(action==='computer'&&!walkMode){navigateTo(null,PLAN.desk.x,.32,-.10,()=>inspect('computer'));}else inspect(action);}
+  if(hits.length){const action=hits[0].object.userData.action;if((action==='computer'||action==='phone')&&!walkMode){navigateTo(null,action==='computer'?PLAN.desk.x:2.2,action==='computer'?.32:.76,action==='computer'?-.10:-.55,()=>inspect(action));}else inspect(action);}
 }
 // Use Touch Events on mobile; prevent browser pan/zoom before it can cancel a drag.
 canvas.addEventListener('touchstart',e=>{
