@@ -580,7 +580,7 @@ async function exportSC01GLB(){
  const btn=document.querySelector('#sc01ExportGLB');
  btn.disabled=true;btn.textContent='匯出中…';
  try{
-  const {GLTFExporter}=await import('three/addons/exporters/GLTFExporter.js');
+  const {GLTFExporter}=await import('https://esm.sh/three@0.170.0/examples/jsm/exporters/GLTFExporter.js?bundle');
   const exporter=new GLTFExporter();
   camera.updateMatrixWorld(true);scene.updateMatrixWorld(true);
   const snapshot=camera.clone();snapshot.name='SC01_Seated_Camera';
