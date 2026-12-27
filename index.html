@@ -175,7 +175,7 @@ const photoGroup=new THREE.Group();photoGroup.position.set(1.10,.77,.68);photoGr
 function photoPart(name,w,h,d,x,y,z,material,action){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.name=name;o.position.set(x,y,z);photoGroup.add(o);if(action){o.userData.action=action;clickable.push(o)}return o}
 const frameDark=mat('#4c3328'),frameGold=mat('#b08b5b');
 photoPart('相框底座',.38,.035,.20,0,.018,.065,frameDark);
-photoPart('相框支架',.055,.24,.055,0,.16,.075,frameDark);
+// Removed front-visible center support: the frame is held by its base.
 photoPart('父女合照外框',.42,.34,.045,0,.23,0,frameDark,'photo');
 photoPart('相框內框',.36,.28,.049,0,.23,.026,frameGold,'photo');
 const photoFace=new THREE.Mesh(new THREE.PlaneGeometry(.325,.245),new THREE.MeshBasicMaterial({map:photoTex,side:THREE.DoubleSide}));
