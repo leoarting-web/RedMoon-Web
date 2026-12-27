@@ -162,12 +162,30 @@ box('螢幕畫面',1.65,1.13,.358,.55,.31,.006,new THREE.MeshBasicMaterial({colo
 box('螢幕支架',1.65,.88,.44,.055,.22,.06,black);
 box('鍵盤',1.65,.76,.69,.48,.025,.16,black);
 box('手機',2.2,.78,.76,.10,.035,.18,black,'phone');
-box('父女合照',1.06,.91,.42,.22,.19,.05,warm,'photo');
+// Photo frame: upright, readable from the seated viewpoint; temporary illustrated photo.
+const photoCanvas=document.createElement('canvas');photoCanvas.width=512;photoCanvas.height=384;
+const pc=photoCanvas.getContext('2d');
+const sky=pc.createLinearGradient(0,0,0,384);sky.addColorStop(0,'#93c5db');sky.addColorStop(.63,'#d3e4ca');sky.addColorStop(.64,'#6f9b63');sky.addColorStop(1,'#51794e');pc.fillStyle=sky;pc.fillRect(0,0,512,384);
+pc.fillStyle='#386848';pc.beginPath();pc.arc(75,205,90,0,Math.PI*2);pc.arc(440,190,105,0,Math.PI*2);pc.fill();
+function photoPerson(x,y,scale,shirt,hair){pc.save();pc.translate(x,y);pc.scale(scale,scale);pc.fillStyle=shirt;pc.beginPath();pc.ellipse(0,145,72,92,0,0,Math.PI*2);pc.fill();pc.fillStyle='#e9bb99';pc.beginPath();pc.ellipse(0,22,50,62,0,0,Math.PI*2);pc.fill();pc.fillStyle=hair;pc.beginPath();pc.ellipse(0,-15,53,30,0,Math.PI,Math.PI*2);pc.fill();pc.fillStyle='#40352e';pc.beginPath();pc.arc(-17,25,3,0,7);pc.arc(17,25,3,0,7);pc.fill();pc.strokeStyle='#8c564a';pc.lineWidth=3;pc.beginPath();pc.arc(0,42,13,.12,Math.PI-.12);pc.stroke();pc.restore()}
+photoPerson(170,150,1.03,'#526a83','#302a2b');photoPerson(330,183,.72,'#e6a0a2','#43332b');
+pc.fillStyle='rgba(255,244,222,.12)';pc.fillRect(0,0,512,384);
+const photoTex=new THREE.CanvasTexture(photoCanvas);photoTex.colorSpace=THREE.SRGBColorSpace;
+const photoGroup=new THREE.Group();photoGroup.position.set(1.06,.77,.43);photoGroup.rotation.y=-.16;scene.add(photoGroup);
+function photoPart(name,w,h,d,x,y,z,material,action){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.name=name;o.position.set(x,y,z);photoGroup.add(o);if(action){o.userData.action=action;clickable.push(o)}return o}
+const frameDark=mat('#4c3328'),frameGold=mat('#b08b5b');
+photoPart('相框底座',.38,.035,.20,0,.018,.065,frameDark);
+photoPart('相框支架',.055,.24,.055,0,.16,.075,frameDark);
+photoPart('父女合照外框',.42,.34,.045,0,.23,0,frameDark,'photo');
+photoPart('相框內框',.36,.28,.049,0,.23,.026,frameGold,'photo');
+const photoFace=new THREE.Mesh(new THREE.PlaneGeometry(.325,.245),new THREE.MeshBasicMaterial({map:photoTex,side:THREE.DoubleSide}));
+photoFace.position.set(0,.23,.054);photoFace.name='父女公園合照';photoFace.userData.action='photo';photoGroup.add(photoFace);clickable.push(photoFace);
+
 box('醫療文件',1.1,.76,.75,.27,.012,.22,paper,'medical');
 box('咖啡杯',2.25,.82,.40,.10,.13,.10,paper);
 objectLabel('電腦',1.65,1.13,.365,.45,.14,'computer',true);
 objectLabel('手機',2.2,.806,.76,.22,.09,'phone');
-objectLabel('父女合照',1.06,1.015,.42,.31,.10,'photo');
+objectLabel('父女合照',1.06,1.145,.49,.35,.11,'photo',true);
 objectLabel('醫療文件',1.1,.774,.75,.31,.105,'medical');
 
 // v5.4: desk finish and small domestic details; keep investigation hotspots unobstructed.
@@ -274,7 +292,7 @@ function updateWalk(dt){
 const hotspotDefinitions=[
  {id:'computer',label:'電腦',x:1.65,y:1.23,z:.39},
  {id:'phone',label:'手機',x:2.2,y:.88,z:.76},
- {id:'photo',label:'父女合照',x:1.06,y:1.09,z:.42},
+ {id:'photo',label:'父女合照',x:1.06,y:1.20,z:.49},
  {id:'medical',label:'醫療文件',x:1.1,y:.85,z:.75}
 ];
 const hotspotContainer=document.getElementById('hotspotLabels');
